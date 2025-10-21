@@ -374,29 +374,69 @@ p { font-size: 1.1rem; line-height: 1.7; color: #d0d0e0; }
 
 /* --- Responsive Adjustments --- */
 @media (max-width: 900px) {
+    /* Make the main section card flexible */
+    .content-section {
+        height: auto;      /* Allow height to grow with content */
+        max-height: 90vh; /* Limit height, allow scrolling if needed */
+        overflow-y: auto;  /* Enable scrolling on the card itself */
+        padding: 1.5rem;   /* Reduce padding */
+    }
+
+    /* Ensure containers stack vertically and height adjusts */
     .profile-container, .card-layout-container {
         flex-direction: column;
         align-items: center;
         text-align: center;
         gap: 1.5rem;
-        height: auto;
+        height: auto; /* Allow container height to adjust */
     }
 
-    .card-text-column {
-        padding-right: 0;
-        overflow-y: visible;
+    /* Make avatar column more flexible */
+    .card-avatar-column {
+        flex-basis: auto;   /* Remove fixed basis */
+        width: 70%;         /* Use percentage width */
+        max-width: 200px;   /* Limit max size */
+        height: auto;       /* Allow height to adjust */
+        padding-top: 0;
     }
-    .card-avatar-column { flex-basis: auto; width: 180px; padding-top: 0; }
 
+    /* Make avatar images scale within the column */
     .profile-pic,
     .card-avatar-pic-static,
     .card-avatar-pic-animated {
-        width: 200px; /* Your desired mobile size */
-        height: 200px; /* Your desired mobile size */
+        width: 100%;         /* Fill the column width */
+        max-width: 180px;   /* Optional: Limit max image size */
+        height: auto;       /* Maintain aspect ratio (remove fixed height) */
     }
     .card-avatar-pic-static,
     .card-avatar-pic-animated {
         border-radius: 20px;
+    }
+
+    /* Ensure text column flows correctly */
+    .card-text-column {
+        padding-right: 0;       /* Remove desktop padding */
+        overflow-y: visible;    /* Disable scrolling here (parent scrolls) */
+        width: 100%;            /* Take full width */
+    }
+
+     /* Optional: Adjust font sizes for mobile */
+    h1 { font-size: 2rem; }
+    p { font-size: 0.95rem; line-height: 1.6; }
+    .skill-item-icon img { height: 60px; }
+    .skill-item-icon p { font-size: 0.7rem; }
+    .card h3 { font-size: 1.1rem; }
+    .nav a { font-size: 0.65rem; padding: 0.6rem 0.8rem; }
+
+    /* Ensure card content stacks correctly */
+     .card-content-wrapper {
+        align-items: center; /* Center items in column view */
+        text-align: center;
+    }
+    .card-image {
+         max-height: 120px;
+         margin-left: auto; /* Center image if wrapper text-align doesn't */
+         margin-right: auto;
     }
 }
 
