@@ -527,7 +527,39 @@ function initPortfolioScene() {
     navigateTo(sun); // Initial navigation
     animate(); // Start the loop
 }
+// --- Mobile Menu Toggle Logic ---
+function setupMobileMenu() {
+    const menuToggle = document.getElementById('mobile-menu-toggle');
+    const navbar = document.getElementById('main-navbar');
+    const navListLinks = document.querySelectorAll('#main-nav-list a'); // Get links inside the menu
 
-// --- Initialize Both Scenes ---
-initWelcomeScreen();
-initPortfolioScene();
+    if (menuToggle && navbar) {
+        menuToggle.addEventListener('click', () => {
+            navbar.classList.toggle('mobile-menu-open');
+            // Toggle ARIA attribute for accessibility
+            const isOpen = navbar.classList.contains('mobile-menu-open');
+            menuToggle.setAttribute('aria-expanded', isOpen);
+            menuToggle.classList.toggle('open', isOpen); // Add 'open' class for icon animation
+        });
+
+        // Add listeners to links to close the menu when clicked
+        navListLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                if (navbar.classList.contains('mobile-menu-open')) {
+                    navbar.classList.remove('mobile-menu-open');
+                    menuToggle.setAttribute('aria-expanded', 'false');
+                    menuToggle.classList.remove('open');
+                }
+                // The existing click handler for camera navigation will still run
+            });
+        });
+
+    } else {
+        console.error("Mobile menu toggle button or navbar element not found!");
+    }
+}
+
+// --- Initialize Everything ---
+initPortfolioScene(); // Initialize main scene first
+initWelcomeScreen();  // Initialize welcome screen
+setupMobileMenu();    // Initialize mobile menu functionality
